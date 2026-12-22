@@ -1,7 +1,5 @@
 package practice;
 
-import static org.hamcrest.MatcherAssert.*;
-
 import org.json.JSONObject;
 import org.testng.annotations.Test;
 
@@ -30,7 +28,7 @@ public class CRUD_OperationTest {
         requestBody.put("name", "Apple MacBook Pro 16");
         requestBody.put("data", data);
 		Response res = given()
-		.relaxedHTTPSValidation()
+		//.relaxedHTTPSValidation()
 		.contentType(ContentType.JSON)
 		.body(requestBody.toString())
 		.when()
@@ -47,7 +45,7 @@ public class CRUD_OperationTest {
 	@Test(priority = 2)
 	public void getTest() {
 		given()
-		.relaxedHTTPSValidation()
+		//.relaxedHTTPSValidation()
 		.contentType(ContentType.JSON)
 		.pathParam("id",id)
 		.when()
@@ -66,7 +64,7 @@ public class CRUD_OperationTest {
         requestBody.put("name", "Apple MacBook Pro 17");
         
         given()
-		.relaxedHTTPSValidation()
+		//.relaxedHTTPSValidation()
 		.contentType(ContentType.JSON)
 		.pathParam("id",id)
 		.body(requestBody.toString())
@@ -82,7 +80,7 @@ public class CRUD_OperationTest {
 	@Test(priority = 4)
 	public void deleteTest() {
 		given()
-		.relaxedHTTPSValidation()
+		//.relaxedHTTPSValidation()
 		.contentType(ContentType.JSON)
 		.pathParam("id", id)
 		.when()

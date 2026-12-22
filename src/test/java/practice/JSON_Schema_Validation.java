@@ -1,16 +1,11 @@
 package practice;
 
-import static org.hamcrest.Matchers.*;
-
-import java.io.File;
-
+import static io.restassured.RestAssured.*;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import io.restassured.http.ContentType;
-import io.restassured.module.jsv.JsonSchemaValidator;
-
-import static io.restassured.RestAssured.*;
 
 public class JSON_Schema_Validation {
 
@@ -24,8 +19,8 @@ public class JSON_Schema_Validation {
 		.then()
 		  .statusCode(200)
 		  
-		  .body(JsonSchemaValidator.matchesJsonSchema(new File("C:\\Users\\HP\\eclipse-workspace\\RestAssuredProject\\src\\test\\resources\\restfulschema.json")));
-		
+		 // .body(JsonSchemaValidator.matchesJsonSchema(new File("C:\\Users\\HP\\eclipse-workspace\\RestAssuredProject\\src\\test\\resources\\restfulschema.json")));
+		.body(matchesJsonSchemaInClasspath("restfulschema.json"));
 		   Assert.assertTrue(true, "JSON Schema Validation PASSED");
 
 		   System.out.println("JSON Schema Validation PASSED");
